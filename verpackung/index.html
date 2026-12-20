@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hochzeitseinkäufe: noch verpackt?</title>
+<meta name="claude:search" content="Eine Checkliste aller für eine Hochzeit gekauften Artikel. Zu jedem Artikel tippt man an, ob er noch originalverpackt oder schon ausgepackt ist, und kann eine Notiz schreiben. Rosa-weißes Design mit goldenem Akzent, ähnlich einer Rücksende-Liste oder Inventur-Checkliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f16);--band:light-dark(#f7d9e3,#3a1a29);--ink:light-dark(#4a1229,#f8e6ee);--mut:light-dark(#86506a,#c9a3b5);--card:light-dark(#fff,#28141e);--line:light-dark(#efc9d6,#4c2637);--gold:light-dark(#a87b1e,#e0b85a);--keep:light-dark(#2f7a4f,#6fd39a);--ret:light-dark(#c2344d,#ff8296)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);padding:28px 16px 22px}
+.w{max-width:860px;margin:0 auto}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+h2{font:700 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:28px 0 10px;color:var(--gold)}
+header p{margin:0;color:var(--mut);max-width:62ch}
+#prog{margin-top:16px;height:10px;border-radius:99px;background:light-dark(#fff,#1d0f16);overflow:hidden;display:flex}
+#prog i{display:block;height:100%}
+#progt{font-size:14px;color:var(--mut);margin-top:6px}
+main{padding:0 16px 140px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;display:grid;gap:10px}
+.it.k{border-color:var(--keep)}.it.r{border-color:var(--ret)}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.nm{font-weight:700}.nm a{color:inherit}
+.meta{font-size:14px;color:var(--mut)}
+.pr{font-weight:700;white-space:nowrap}
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.it.k .bk{background:var(--keep);border-color:var(--keep);color:var(--bg)}
+.it.r .br{background:var(--ret);border-color:var(--ret);color:var(--bg)}
+input[type=text]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.note{display:none}.it.k .note,.it.r .note{display:block}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--band);border-top:1px solid var(--line);padding:12px 16px}
+footer .w{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#sum{font-weight:700}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--gold);color:var(--bg);font-weight:700;text-decoration:none}
+#who{margin-top:14px}#who label{font-size:14px;color:var(--mut)}
+#st{font-size:13px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut);margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.it{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Hochzeitseinkäufe: noch verpackt?</h1>
+<p>Tippe bei jedem Artikel an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
+<div id="who"><label for="name">Dein Name</label><input type="text" id="name" placeholder="z. B. Rimsha" autocomplete="given-name"></div>
+<div id="prog" aria-hidden="true"><i id="pk" style="background:var(--keep)"></i><i id="pr" style="background:var(--ret)"></i></div>
+<div id="progt">Noch nichts entschieden.</div>
+</div></header>
+<main><div class="w" id="list"></div>
+<p class="w small">Rückgabe bei Amazon meist bis 15.01.2027 möglich, bei Schuhen und Gürtel bis 31.01.2027. Benutzte Sachen können einen Abzug bekommen. Preise je Stück laut Amazon-Bestellung. <span id="st"></span></p>
+</main>
+<footer><div class="w"><span id="sum">Ausgepackt: 0 Artikel</span><a class="wa" id="wa" href="https://wa.me/">Ergebnis per WhatsApp senden</a></div></footer>
+<script>
+{
+const G=[
+["Lichter",[
+["yizhet","Lichtervorhang Yizhet 3 × 3 m warmweiß",2,10.49,"B0F2J91VLP","15.01."],
+["jsdoin","Lichtervorhang Jsdoin 3,6 × 3 m warmweiß",1,8.49,"B0CPPDSQYJ","15.01."],
+["btfarm","Mini-Lichterketten Btfarm 2 m, 12 Stück",1,9.34,"B0BR7N5V1M","15.01."],
+["laterne","Laternen weiß 28 cm, 3 Stück",1,36.35,"","15.01."],
+["kesser","LED-Kerzen KESSER, 3er-Set",1,14.80,"B09JKTF47R","15.01."],
+["teelicht","LED-Teelichter Cimetech, 12 Stück",1,12.36,"B0CSDBHGYS","15.01."]]],
+["Blumen und Stoff",[
+["girlande","Rosengirlanden SHACOS hellrosa, 3er-Pack",2,18.99,"B0B2D8TML8","15.01."],
+["rosew","Rosenköpfe Corkwaw weiß, 25 Stück",2,7.99,"B0CDNTKD3T","15.01."],
+["rosep","Rosenköpfe Corkwaw rosa, 25 Stück",1,7.99,"B0D5DCJ4NN","15.01."],
+["tuellw1","Tüllrolle weiß 48 cm × 10 m",1,6.99,"B0CC25XHRW","15.01."],
+["tuellw2","Tüllrolle weiß 48 cm × 10 m (zweite Sorte)",2,6.99,"B0CC238QLG","15.01."],
+["tuellp","Tüllrolle rosa 48 cm × 10 m",1,7.99,"B0DBTQQ1G7","15.01."],
+["decke","Tischdecke AooHome weiß 135 × 180 cm",1,14.44,"B0CL6NB6ZN","15.01."],
+["laeufer","Tischläufer Chiffon rosa 77 × 300 cm",1,6.49,"B0FSLB1K2Q","15.01."],
+["ringe","Metallringe für Kränze, gold 30 cm, 4 Stück",1,8.49,"B0F8VG81DD","15.01."]]],
+["Gästetüten",[
+["tueten","Organza-Beutel rosa 13 × 18 cm, 50 Stück",1,8.99,"B0CPXZ7J5D","15.01."],
+["anh","Schlüsselanhänger Herz-Karabiner gold, 30 Stück",2,9.59,"B0GYS895HS","15.01."],
+["kinder","Kinder Schokolade Mini 900 g",1,18.99,"B0DMPRWJPV","15.01."],
+["tee","Ahmad Tea Earl Grey, 100 Beutel",1,9.49,"B00OTKU4BC","15.01."]]],
+["Befestigung und Strom",[
+["haken","Klebehaken EOSWRU, 20 Stück",1,5.94,"B0FW4PHFKR","15.01."],
+["kabelb","Kabelbinder ERKO",1,1.99,"B08SNNLGJR","15.01."],
+["nadeln","Sicherheitsnadeln, 100 Stück",1,5.99,"","15.01."],
+["verl","Verlängerungskabel Meister 3-fach 5 m",1,9.19,"B00GJP1JIM","15.01."],
+["usb","USB-Netzteile 12 W, 3 Stück",1,9.99,"B0DHRKFZJV","15.01."],
+["varta","Batterien VARTA AA, 12 Stück",1,4.99,"B0DF51CQNC","15.01."]]],
+["Kleidung",[
+["monk","Herrenschuhe Monk schwarz, Gr. 44",1,47.49,"","31.01."],
+["bruno","Herrenschuhe Bruno Marc schwarz, Gr. 43",1,41.64,"","31.01."],
+["adi28","Kinderschuhe adidas Tensaur, Gr. 28",1,26.99,"","31.01."],
+["adi30","Kinderschuhe adidas Tensaur, Gr. 30",1,26.99,"","31.01."],
+["guertel","Kindergürtel WELROG elastisch",1,7.91,"","31.01."]]]
+];
+const items=G.flatMap(([g,l])=>l.map(([id,n,q,p,a,r])=>({g,id,n,q,p,a,r})));
+const st={};items.forEach(i=>st[i.id]={s:"",note:""});
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+$("list").innerHTML=G.map(([g,l])=>`<h2>${g}</h2>`+l.map(([id,n,q,p,a,r])=>`
+<div class="it" id="it-${id}" data-id="${id}">
+ <div class="top"><div><div class="nm">${a?`<a href="https://www.amazon.de/dp/${a}">${n}</a>`:n}</div>
+ <div class="meta">${q} × ${eur(p)} · zurück bis ${r}2027</div></div>
+ <div class="pr">${eur(q*p)}</div></div>
+ <div class="bt"><button class="bk" data-s="k" aria-pressed="false">Noch verpackt</button><button class="br" data-s="r" aria-pressed="false">Ausgepackt</button></div>
+ <div class="note"><input type="text" id="note-${id}" placeholder="Hinweis, z. B. benutzt / unbenutzt (optional)" aria-label="Notiz zu ${n}"></div>
+</div>`).join("")).join("");
+
+let db=null;
+const paint=id=>{const e=$("it-"+id),s=st[id].s;e.classList.toggle("k",s==="k");e.classList.toggle("r",s==="r");
+ e.querySelector(".bk").setAttribute("aria-pressed",s==="k");e.querySelector(".br").setAttribute("aria-pressed",s==="r");
+ const n=$("note-"+id);if(document.activeElement!==n)n.value=st[id].note||"";};
+const sum=()=>{const k=items.filter(i=>st[i.id].s==="k"),r=items.filter(i=>st[i.id].s==="r");
+ const rv=r.reduce((a,i)=>a+i.q*i.p,0);
+ $("sum").textContent=`Verpackt: ${k.length} · Ausgepackt: ${r.length}`;
+ $("pk").style.width=k.length/items.length*100+"%";$("pr").style.width=r.length/items.length*100+"%";
+ const open=items.length-k.length-r.length;
+ $("progt").textContent=k.length+r.length?`${k.length} verpackt, ${r.length} ausgepackt, ${open} noch offen`:"Noch nichts entschieden.";
+ const nm=$("name").value.trim();
+ const txt=["Hochzeitseinkäufe – Verpackung"+(nm?" von "+nm:""),"",
+  "📦 Noch verpackt:",...(k.length?k.map(i=>"- "+i.n+(st[i.id].note?" – "+st[i.id].note:"")):["- nichts"]),"",
+  "✂️ Ausgepackt:",...(r.length?r.map(i=>"- "+i.n+(st[i.id].note?" – "+st[i.id].note:"")):["- nichts"]),...(open?["❔ Noch offen: "+items.filter(i=>!st[i.id].s).map(i=>i.n).join(", ")]:[])].join("\n");
+ $("wa").href="https://wa.me/?text="+encodeURIComponent(txt);
+};
+addEventListener("claude:export",e=>e.detail.setRows("#list",items.map(i=>({Gruppe:i.g,Artikel:i.n,Menge:i.q,Preis:eur(i.q*i.p),Verpackung:st[i.id].s==="k"?"Noch verpackt":st[i.id].s==="r"?"Ausgepackt":"offen",Notiz:st[i.id].note}))));
+const save=id=>{if(!db)return;const nm=$("name").value.trim();
+ db.doc("pack/"+id).set({s:st[id].s,note:st[id].note||"",by:nm,at:Date.now()}).then(()=>{$("st").textContent="Gespeichert."}).catch(()=>{$("st").textContent="Speichern hier nicht möglich – bitte per WhatsApp senden."});};
+const timers={};
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".it").dataset.id;
+ st[id].s=st[id].s===b.dataset.s?"":b.dataset.s;paint(id);sum();save(id);});
+$("list").addEventListener("input",e=>{const id=e.target.id.replace("note-","");if(!st[id])return;st[id].note=e.target.value;sum();
+ clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),800);});
+$("name").addEventListener("input",sum);
+try{const v=localStorage.getItem("hz-name");if(v)$("name").value=v;$("name").addEventListener("change",()=>{try{localStorage.setItem("hz-name",$("name").value)}catch(_){}})}catch(_){}
+window.claude?.hot?.snapshot(()=>({st,name:$("name").value}));
+const boot=d=>{if(d?.st)for(const k in d.st)if(st[k])st[k]=d.st[k];if(d?.name)$("name").value=d.name;items.forEach(i=>paint(i.id));sum();};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+(async()=>{try{db=await window.claude?.use?.("db");}catch(_){db=null}
+ if(!db){$("st").textContent="";return;}
+ db.collection("pack").onSnapshot(snap=>{snap.docs.forEach(d=>{const v=d.data(),id=d.id;if(!st[id])return;st[id]={s:v.s||"",note:v.note||""};paint(id);});sum();
+   const by=[...new Set(snap.docs.map(d=>d.data().by).filter(Boolean))];if(by.length)$("st").textContent="Zuletzt bearbeitet von: "+by.join(", ")+".";},()=>{});
+})();
+}
+</script>
+</body>
+</html>
