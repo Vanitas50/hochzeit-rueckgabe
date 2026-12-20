@@ -47,7 +47,7 @@ footer .w{display:flex;gap:12px;align-items:center;justify-content:space-between
 <body>
 <header><div class="w">
 <h1>Hochzeitseinkäufe: noch verpackt?</h1>
-<p>Das sind die 12 Artikel, die zurückgehen sollen. Tippe bei jedem an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
+<p>Das sind die 12 Artikel, die zurückgehen sollen, sortiert nach Rücksende-Paket: Was unter einem Paket steht, kann zusammen in einen Karton. Tippe bei jedem an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
 <div id="who"><label for="name">Dein Name</label><input type="text" id="name" placeholder="z. B. Rimsha" autocomplete="given-name"></div>
 <div id="prog" aria-hidden="true"><i id="pk" style="background:var(--keep)"></i><i id="pr" style="background:var(--ret)"></i></div>
 <div id="progt">Noch nichts entschieden.</div>
@@ -95,9 +95,15 @@ const G=[
 ["adi30","Kinderschuhe adidas Tensaur, Gr. 30",1,26.99,"","31.01."],
 ["guertel","Kindergürtel WELROG elastisch",1,7.91,"","31.01."]]]
 ];
-const KEEP=new Set(["yizhet","laterne","kesser","girlande","rosew","rosep","tuellw1","tuellw2","tuellp","ringe","kabelb","usb"]);
-for(const g of G)g[1]=g[1].filter(x=>KEEP.has(x[0]));
-for(let j=G.length-1;j>=0;j--)if(!G[j][1].length)G.splice(j,1);
+const ALL={};for(const g of G)for(const x of g[1])ALL[x[0]]=x;
+ALL.tuellw1=["tuellw1","Tüllrolle weiß 48 cm × 10 m",2,6.99,"B0CC238QLG","15.01."];
+ALL.tuellw2=["tuellw2","Tüllrolle rosa 48 cm × 10 m (6,99 €)",1,6.99,"","15.01."];
+ALL.tuellp=["tuellp","Tüllrolle rosa 48 cm × 10 m (7,99 €)",1,7.99,"B0DBTQQ1G7","15.01."];
+const PK=[["Paket 1 · Sammelbestellung 11.12.",["girlande","rosew","rosep","tuellw1","tuellw2","tuellp","kabelb","usb"]],
+["Paket 2 · Lichter-Bestellung 11.12.",["yizhet","ringe"]],
+["Paket 3 · Laternen",["laterne"]],
+["Paket 4 · LED-Kerzen",["kesser"]]];
+G.length=0;for(const [n,ids] of PK)G.push([n,ids.map(i=>ALL[i])]);
 const items=G.flatMap(([g,l])=>l.map(([id,n,q,p,a,r])=>({g,id,n,q,p,a,r})));
 const st={};items.forEach(i=>st[i.id]={s:"",note:""});
 const eur=v=>v.toFixed(2).replace(".",",")+" €";
