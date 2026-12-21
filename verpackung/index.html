@@ -25,6 +25,7 @@ main{padding:0 16px 140px}
 .it.k{border-color:var(--keep)}.it.r{border-color:var(--ret)}
 .top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
 .pic{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ret);color:#fff;vertical-align:middle}
 .nm{font-weight:700}.nm a{color:inherit}
 .meta{font-size:14px;color:var(--mut)}
 .pr{font-weight:700;white-space:nowrap}
@@ -48,7 +49,7 @@ footer .w{display:flex;gap:12px;align-items:center;justify-content:space-between
 <body>
 <header><div class="w">
 <h1>Hochzeitseinkäufe: noch verpackt?</h1>
-<p>Das sind die 12 Artikel, die zurückgehen sollen, sortiert nach Rücksende-Paket: Was unter einem Paket steht, kann zusammen in einen Karton. Tippe bei jedem an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
+<p>Das sind alle 30 Hochzeitseinkäufe, sortiert nach Bestellung: Was unter einem Paket steht, kann zusammen in einen Karton. Die 12 mit „soll zurück“ hast du schon zur Rückgabe ausgewählt. Tippe bei jedem an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
 <div id="who"><label for="name">Dein Name</label><input type="text" id="name" placeholder="z. B. Rimsha" autocomplete="given-name"></div>
 <div id="prog" aria-hidden="true"><i id="pk" style="background:var(--keep)"></i><i id="pr" style="background:var(--ret)"></i></div>
 <div id="progt">Noch nichts entschieden.</div>
@@ -102,10 +103,13 @@ ALL.tuellw2=["tuellw2","Tüllrolle rosa 48 cm × 10 m (6,99 €)",1,6.99,"B0CC25
 ALL.laterne[4]="B0FSD5HDGF";
 const IMG={girlande:"71zEncEotsL",rosew:"61ZgtVMXTmL",rosep:"51-3bvSkqfL",tuellw1:"81g7j1MX+vL",tuellw2:"81DZDOOMJbL",tuellp:"81DZDOOMJbL",kabelb:"512gf7neYjL",usb:"51-l2xsuBoL",yizhet:"81SWq1ZW-aL",ringe:"61TG33C4siL",laterne:"31aV67M9xzL",kesser:"81eUq-4Ys7L"};
 ALL.tuellp=["tuellp","Tüllrolle rosa 48 cm × 10 m (7,99 €)",1,7.99,"B0DBTQQ1G7","15.01."];
-const PK=[["Paket 1 · Sammelbestellung 11.12.",["girlande","rosew","rosep","tuellw1","tuellw2","tuellp","kabelb","usb"]],
-["Paket 2 · Lichter-Bestellung 11.12.",["yizhet","ringe"]],
+const RET=new Set(["girlande","rosew","rosep","tuellw1","tuellw2","tuellp","kabelb","usb","yizhet","ringe","laterne","kesser"]);
+Object.assign(IMG,{jsdoin:"71CsfcN7TaL",btfarm:"81AdyyQJi2L",teelicht:"71pq6sqKquL",decke:"71x8IM+Up8L",laeufer:"71nn-Tx9TOL",tueten:"61P7OnsTzoL",anh:"81XjC2S7e5L",kinder:"71L9xpLDNpL",tee:"81LZUuY7vAL",haken:"716JDY4PrBL",verl:"61F2oti56PL",varta:"81qd3XL19KL"});
+const PK=[["Paket 1 · Sammelbestellung 11.12.",["girlande","rosew","rosep","tuellw1","tuellw2","tuellp","kabelb","usb","btfarm","teelicht","decke","tueten","kinder","tee"]],
+["Paket 2 · Lichter-Bestellung 11.12.",["yizhet","ringe","jsdoin","laeufer","anh","haken","verl","varta"]],
 ["Paket 3 · Laternen",["laterne"]],
-["Paket 4 · LED-Kerzen",["kesser"]]];
+["Paket 4 · LED-Kerzen",["kesser"]],
+["Weitere Bestellungen (eigene Pakete, noch nicht geprüft)",["nadeln","monk","bruno","adi28","adi30","guertel"]]];
 G.length=0;for(const [n,ids] of PK)G.push([n,ids.map(i=>ALL[i])]);
 const items=G.flatMap(([g,l])=>l.map(([id,n,q,p,a,r])=>({g,id,n,q,p,a,r})));
 const st={};items.forEach(i=>st[i.id]={s:"",note:""});
@@ -114,7 +118,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=i=>document.getElementById(i);
 $("list").innerHTML=G.map(([g,l])=>`<h2>${g}</h2>`+l.map(([id,n,q,p,a,r])=>`
 <div class="it" id="it-${id}" data-id="${id}">
- <div class="top">${IMG[id]?`<a href="https://www.amazon.de/dp/${a}" target="_blank" rel="noopener"><img class="pic" src="https://m.media-amazon.com/images/I/${IMG[id]}._SS284_.jpg" alt=""></a>`:""}<div style="flex:1"><div class="nm">${a?`<a href="https://www.amazon.de/dp/${a}" target="_blank" rel="noopener">${n}</a>`:n}</div>
+ <div class="top">${IMG[id]?`<a href="https://www.amazon.de/dp/${a}" target="_blank" rel="noopener"><img class="pic" src="https://m.media-amazon.com/images/I/${IMG[id]}._SS284_.jpg" alt=""></a>`:""}<div style="flex:1"><div class="nm">${RET.has(id)?'<span class="tag">soll zurück</span> ':""}${a?`<a href="https://www.amazon.de/dp/${a}" target="_blank" rel="noopener">${n}</a>`:n}</div>
  <div class="meta">${q} × ${eur(p)} · zurück bis ${r}2027</div></div>
  <div class="pr">${eur(q*p)}</div></div>
  <div class="bt"><button class="bk" data-s="k" aria-pressed="false">Noch verpackt</button><button class="br" data-s="r" aria-pressed="false">Ausgepackt</button></div>
