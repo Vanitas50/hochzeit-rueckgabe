@@ -49,7 +49,7 @@ footer .w{display:flex;gap:12px;align-items:center;justify-content:space-between
 <body>
 <header><div class="w">
 <h1>Hochzeitseinkäufe: noch verpackt?</h1>
-<p>Das sind alle 30 Hochzeitseinkäufe, sortiert nach Bestellung: Was unter einem Paket steht, kann zusammen in einen Karton. Die 12 mit „soll zurück“ hast du schon zur Rückgabe ausgewählt. Tippe bei jedem an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
+<p>Das sind alle 30 Hochzeitseinkäufe, sortiert nach Rücksende-Paket: Was unter einem Paket steht, kann zusammen in einen Karton. Verschiedene Pakete bitte getrennt verpacken. Die 12 mit „soll zurück“ hast du schon zur Rückgabe ausgewählt. Tippe bei jedem an, ob er <b>noch verpackt</b> (Originalverpackung zu) oder <b>ausgepackt</b> ist. Du kannst kurz dazuschreiben, z. B. „Verpackung offen, aber unbenutzt“. Am Ende schickst du das Ergebnis per WhatsApp.</p>
 <div id="who"><label for="name">Dein Name</label><input type="text" id="name" placeholder="z. B. Rimsha" autocomplete="given-name"></div>
 <div id="prog" aria-hidden="true"><i id="pk" style="background:var(--keep)"></i><i id="pr" style="background:var(--ret)"></i></div>
 <div id="progt">Noch nichts entschieden.</div>
@@ -107,9 +107,13 @@ const RET=new Set(["girlande","rosew","rosep","tuellw1","tuellw2","tuellp","kabe
 Object.assign(IMG,{jsdoin:"71CsfcN7TaL",btfarm:"81AdyyQJi2L",teelicht:"71pq6sqKquL",decke:"71x8IM+Up8L",laeufer:"71nn-Tx9TOL",tueten:"61P7OnsTzoL",anh:"81XjC2S7e5L",kinder:"71L9xpLDNpL",tee:"81LZUuY7vAL",haken:"716JDY4PrBL",verl:"61F2oti56PL",varta:"81qd3XL19KL"});
 const PK=[["Paket 1 · Sammelbestellung 11.12.",["girlande","rosew","rosep","tuellw1","tuellw2","tuellp","kabelb","usb","btfarm","teelicht","decke","tueten","kinder","tee"]],
 ["Paket 2 · Lichter-Bestellung 11.12.",["yizhet","ringe","jsdoin","laeufer","anh","haken","verl","varta"]],
-["Paket 3 · Laternen",["laterne"]],
-["Paket 4 · LED-Kerzen",["kesser"]],
-["Weitere Bestellungen (eigene Pakete, noch nicht geprüft)",["nadeln","monk","bruno","adi28","adi30","guertel"]]];
+["Paket 3 · Laternen (geht an Händler, Hermes 3,99 €)",["laterne"]],
+["Paket 4 · LED-Kerzen (geht an Händler WMK)",["kesser"]],
+["Paket 5 · Kinderschuhe adidas (eine Bestellung)",["adi28","adi30"]],
+["Paket 6 · Herrenschuhe Monk",["monk"]],
+["Paket 7 · Herrenschuhe Bruno Marc",["bruno"]],
+["Paket 8 · Kindergürtel",["guertel"]],
+["Paket 9 · Sicherheitsnadeln",["nadeln"]]];
 G.length=0;for(const [n,ids] of PK)G.push([n,ids.map(i=>ALL[i])]);
 const items=G.flatMap(([g,l])=>l.map(([id,n,q,p,a,r])=>({g,id,n,q,p,a,r})));
 const st={};items.forEach(i=>st[i.id]={s:"",note:""});
